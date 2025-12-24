@@ -75,8 +75,10 @@ function Set-PASDirectoryMapping {
 			ValueFromPipelinebyPropertyName = $true
 		)]
 		[AllowEmptyCollection()]
+		#Create directory mapping method incorrectly treats AuthorizedInterfaces parameter as disallowed interfaces.
+		#https://community.cyberark.com/s/case/500Vy000013YZvc/rest-api-directory-mapping-authorizedinterfaces-parameter-broken
 		[ValidateSet('PIMSU', 'PSM', 'PSMP', 'PVWA', 'WINCLIENT', 'PTA', 'PACLI', 'NAPI', 'XAPI', 'HTTPGW',
-			'EVD', 'CPM', 'PVWAApp', 'PSMApp', 'AppPrv', 'AIMApp', 'PSMPApp', 'GUI')]
+			'EVD', 'CPM', 'PVWAApp', 'PSMApp', 'AppPrv', 'AIMApp', 'PSMPApp', 'GUI', 'IBVSDK')]
 		[string[]]$AuthorizedInterfaces,
 
 		[parameter(
